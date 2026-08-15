@@ -1,0 +1,13 @@
+---
+applications:
+  - name: cloud-sdk-demo
+    memory: 1024M
+    path: target/sap-demo-0.0.1-SNAPSHOT.jar         
+    buildpacks:
+      - sap_java_buildpack_jakarta
+    env:
+      JBP_CONFIG_COMPONENTS: "jres: ['com.sap.xs.java.buildpack.jre.SAPMachineJRE']"
+      JBP_CONFIG_SAP_MACHINE_JRE: "{ version: 17.+ }"
+    services:
+      - my-xsuaa
+      - test-job-1                           
